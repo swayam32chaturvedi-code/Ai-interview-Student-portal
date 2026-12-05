@@ -1,0 +1,8 @@
+import {NavLink,Outlet} from 'react-router-dom';import {UserRound,GraduationCap,Mic,LogOut} from 'lucide-react';import {useAuth} from '../lib/auth.jsx';
+const L=[['/profile','Profile',UserRound],['/exam-assistant','Exam assistant',GraduationCap],['/mock-interview','Mock interview',Mic]];
+export default function Layout(){const {profile,signOut}=useAuth();return <div className="min-h-screen md:flex">
+ <aside className="md:w-60 border-b md:border-b-0 md:border-r border-line bg-surface p-4 flex md:flex-col gap-2 overflow-x-auto"><div className="font-semibold mb-0 md:mb-6 whitespace-nowrap">Student Portal</div>
+ {L.map(([to,l,I])=><NavLink key={to} to={to} className={({isActive})=>`flex items-center gap-2 rounded-md px-3 py-2 text-sm whitespace-nowrap ${isActive?'bg-primary/15 text-indigo-300':'hover:bg-line'}`}><I size={16}/>{l}</NavLink>)}
+ <div className="md:mt-auto text-xs text-slate-400 hidden md:block"><div>{profile?.full_name}</div><div className="font-mono">{profile?.usn}</div></div>
+ <button onClick={signOut} className="btn2 md:mt-2 whitespace-nowrap"><LogOut size={14}/>Sign out</button></aside>
+ <main className="flex-1 p-4 md:p-8 max-w-5xl"><Outlet/></main></div>}
