@@ -12,6 +12,6 @@ export default function Login(){const {user,demo}=useAuth();const [up,setUp]=use
   {up&&<><F set={set} k="name" l="Full name"/><F set={set} k="usn" l="USN / Roll number" m/><div className="grid grid-cols-2 gap-2"><F set={set} k="branch" l="Branch"/><F set={set} k="sem" l="Semester"/></div></>}
   <F set={set} k="email" l="University email" t="email"/><F set={set} k="password" l="Password" t="password"/>
   {err&&<p role="alert" className="text-sm text-red-400">{err}</p>}<button className="btn w-full">{up?'Create account':'Sign in'}</button>
-  <div className="grid grid-cols-2 gap-2"><button type="button" className="btn2" onClick={()=>oauth('github')}><Github size={16}/>GitHub</button><button type="button" className="btn2" onClick={()=>oauth('google')}>Google</button></div>
+  <div className="grid grid-cols-1 gap-2"><button type="button" className="btn2" onClick={()=>oauth('github')}><Github size={16}/>GitHub</button></div>
   <button type="button" className="btn2 w-full border-ok text-ok" onClick={demo}><Zap size={16}/>1-Click Demo Student Login</button>
   <button type="button" className="text-sm text-indigo-300 underline" onClick={()=>setUp(!up)}>{up?'Have an account? Sign in':'New here? Create an account'}</button></form></div>}
