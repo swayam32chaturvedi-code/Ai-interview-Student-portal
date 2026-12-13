@@ -1,5 +1,5 @@
-import {NavLink,Outlet} from 'react-router-dom';import {UserRound,GraduationCap,Mic,LogOut} from 'lucide-react';import {useAuth} from '../lib/auth.jsx';
-const L=[['/profile','Profile',UserRound],['/exam-assistant','Exam assistant',GraduationCap],['/mock-interview','Mock interview',Mic]];
+import {NavLink,Outlet} from 'react-router-dom';import {UserRound,GraduationCap,Mic,LogOut,ListChecks,FolderOpen,Sparkles} from 'lucide-react';import {useAuth} from '../lib/auth.jsx';
+const L=[['/profile','Profile',UserRound],['/exam-assistant','Exam assistant',GraduationCap],['/mock-interview','Mock interview',Mic],['/todo','To-do',ListChecks],['/notes','Notes',FolderOpen],['/summary','AI summary',Sparkles]];
 export default function Layout(){const {profile,signOut}=useAuth();return <div className="min-h-screen md:flex">
  <aside className="md:w-60 border-b md:border-b-0 md:border-r border-line bg-surface p-4 flex md:flex-col gap-2 overflow-x-auto"><div className="font-semibold mb-0 md:mb-6 whitespace-nowrap">Student Portal</div>
  {L.map(([to,l,I])=><NavLink key={to} to={to} className={({isActive})=>`flex items-center gap-2 rounded-md px-3 py-2 text-sm whitespace-nowrap ${isActive?'bg-primary/15 text-indigo-300':'hover:bg-line'}`}><I size={16}/>{l}</NavLink>)}

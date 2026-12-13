@@ -1,9 +1,22 @@
+@import 'katex/dist/katex.min.css';
+@import 'highlight.js/styles/github.css';
 @tailwind base;@tailwind components;@tailwind utilities;
-@import 'katex/dist/katex.min.css';@import 'highlight.js/styles/github-dark.css';
-body{@apply bg-bg text-slate-200 font-sans antialiased}
-.card{@apply bg-surface border border-line rounded-lg p-5}
-.inp{@apply w-full bg-bg border border-line rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary}
-.btn{@apply inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-white}
-.btn2{@apply inline-flex items-center justify-center gap-2 rounded-md border border-line px-4 py-2 text-sm hover:bg-line}
-.md{@apply text-sm leading-relaxed}.md pre{@apply bg-bg border border-line rounded-md p-3 overflow-x-auto font-mono text-xs my-2}.md code{@apply font-mono}.md h1,.md h2,.md h3{@apply font-semibold mt-3 mb-1}.md ul{@apply list-disc pl-5}.md ol{@apply list-decimal pl-5}.md table{@apply border border-line}.md td,.md th{@apply border border-line px-2 py-1}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{@apply text-slate-200 font-sans antialiased;background:linear-gradient(135deg,#DCE9FF 0%,#E8E1FF 45%,#FFE3F1 100%) fixed;min-height:100vh}
+body::before,body::after{content:'';position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 28s ease-in-out infinite alternate}
+body::before{width:46vw;height:46vw;left:-10vw;top:-12vw;background:rgba(0,122,255,.38)}
+body::after{width:40vw;height:40vw;right:-8vw;bottom:-10vw;background:rgba(255,90,170,.32);animation-delay:-12s}
+@keyframes drift{to{transform:translate(8vw,6vw) scale(1.15)}}
+h1,h2,h3{@apply font-semibold;letter-spacing:-.025em}
+.rounded-lg{border-radius:22px}.rounded-md{border-radius:14px}
+aside,.card{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(26px) saturate(185%);backdrop-filter:blur(26px) saturate(185%);border:1px solid rgba(255,255,255,.75)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 36px rgba(60,70,140,.14)}
+.card{border-radius:28px;padding:1.25rem;overflow:hidden}
+@media (min-width:768px){aside{margin:12px;border-radius:30px;position:sticky;top:12px;height:calc(100vh - 24px)}}
+@media (max-width:767px){aside{margin:10px;border-radius:24px}}
+aside a{border-radius:16px}
+.inp{@apply w-full text-sm focus:outline-none focus:ring-2 focus:ring-primary;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:.6rem .85rem;box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+.btn{@apply inline-flex items-center justify-center gap-2 text-sm font-medium text-white disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;border-radius:999px;padding:.55rem 1.15rem;background:linear-gradient(180deg,#3D9BFF,#007AFF);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(0,122,255,.35)}
+.btn2{@apply inline-flex items-center justify-center gap-2 text-sm disabled:opacity-50;border-radius:999px;padding:.55rem 1.1rem;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(60,70,140,.1)}
+.btn2:hover{background:rgba(255,255,255,.85)}
+main button.rounded-md{border-radius:999px}
+.md{@apply text-sm leading-relaxed}.md pre{@apply overflow-x-auto font-mono text-xs my-2;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:.75rem}.md code{@apply font-mono}.md h1,.md h2,.md h3{@apply font-semibold mt-3 mb-1}.md ul{@apply list-disc pl-5}.md ol{@apply list-decimal pl-5}.md table{@apply border border-line}.md td,.md th{@apply border border-line px-2 py-1}
+@media (prefers-reduced-motion:reduce){*,body::before,body::after{animation:none!important;transition:none!important}}
