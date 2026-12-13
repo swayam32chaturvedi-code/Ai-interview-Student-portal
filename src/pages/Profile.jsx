@@ -1,3 +1,4 @@
+import ProfileExtras from '../components/ProfileExtras.jsx';
 import {useState} from 'react';import {Upload,Github,Code2,Linkedin,Mail,RefreshCw,CheckCircle2,ExternalLink} from 'lucide-react';import {useAuth} from '../lib/auth.jsx';import {supabase} from '../lib/supabase.js';import {gemini,fileToPart,hasGemini} from '../lib/gemini.js';import {DEMO_REPOS,DEMO_LC} from '../lib/demo.js';
 const T=x=>x&&typeof x=='object'?Object.values(x).join(' – '):String(x??'');
 const Open=({href,label})=>href?<a href={href} target="_blank" rel="noreferrer" className="btn2 text-indigo-300"><ExternalLink size={14}/>{label}</a>:null;
@@ -13,7 +14,7 @@ export default function Profile(){const {user,profile,saveProfile}=useAuth();con
  const langs=repos&&Object.entries(repos.reduce((a,x)=>(x.language&&(a[x.language]=(a[x.language]||0)+1),a),{})).sort((a,b)=>b[1]-a[1]).slice(0,4);
  const In=({k,p})=><input className="inp font-mono" placeholder={p} defaultValue={profile?.[k]||''} onBlur={e=>saveProfile({[k]:e.target.value})}/>;
  return <div className="space-y-6"><div><h1 className="text-2xl font-semibold">{profile?.full_name}</h1><p className="font-mono text-sm text-slate-400">{profile?.usn} · {profile?.branch} · Sem {profile?.semester}</p></div>
- <div className="card space-y-4"><h2 className="font-medium">Resume & skill parser</h2>
+ <ProfileExtras/><div className="card space-y-4"><h2 className="font-medium">Resume & skill parser</h2>
  <label onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();resume(e.dataTransfer.files[0])}} className="flex flex-col items-center gap-2 border border-dashed border-line rounded-lg p-6 cursor-pointer hover:border-primary text-sm text-slate-400"><Upload/>{busy==='resume'?'Parsing…':'Drop a PDF/DOCX resume or click to browse'}<input type="file" hidden accept=".pdf,.docx" onChange={e=>resume(e.target.files[0])}/></label>{msg&&<p className="text-sm text-exam">{msg}</p>}
  {r&&<div className="grid md:grid-cols-3 gap-4"><div className="md:col-span-2 space-y-3 text-sm">{[['Technical skills','skills'],['Projects','projects'],['Internships','internships'],['Education','education']].map(([l,k])=><div key={k}><div className="text-xs text-slate-400">{l}</div><div className="flex flex-wrap gap-1 mt-1">{[].concat(r[k]||[]).map((x,i)=><span key={i} className="bg-bg border border-line rounded px-2 py-0.5 text-xs">{T(x)}</span>)}</div></div>)}</div>
  <div><div className="font-mono text-4xl text-ok">{T(r.ats_score)}</div><div className="text-xs text-slate-400 mb-2">ATS & placement readiness</div><ul className="text-xs space-y-1 list-disc pl-4">{[].concat(r.tips||[]).map((t,i)=><li key={i}>{T(t)}</li>)}</ul></div></div>}</div>
