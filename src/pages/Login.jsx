@@ -8,7 +8,7 @@ export default function Login(){const {user,demo}=useAuth();const [up,setUp]=use
   else{const {error}=await supabase.auth.signInWithPassword({email:f.email,password:f.password});if(error)setErr(error.message)}};
  const oauth=p=>supabase?supabase.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+'/profile'}}):setErr('Supabase is not configured.');
  return <div className="min-h-screen grid place-items-center p-4"><form onSubmit={submit} className="card w-full max-w-md space-y-3">
-  <h1 className="text-xl font-semibold">{up?'Create your student account':'Sign in to your workspace'}</h1><p className="text-sm text-slate-400">Practice interviews and solve exam papers with AI.</p>
+  <div className="flex items-center gap-3"><img src="/favicon.svg" alt="" className="w-12 h-12"/><span className="text-2xl font-bold tracking-wide">ELEVIQ</span></div><h1 className="text-xl font-semibold">{up?'Create your student account':'Sign in to your workspace'}</h1><p className="text-sm text-slate-400">Practice interviews and solve exam papers with AI.</p>
   {up&&<><F set={set} k="name" l="Full name"/><F set={set} k="usn" l="USN / Roll number" m/><div className="grid grid-cols-2 gap-2"><F set={set} k="branch" l="Branch"/><F set={set} k="sem" l="Semester"/></div></>}
   <F set={set} k="email" l="University email" t="email"/><F set={set} k="password" l="Password" t="password"/>
   {err&&<p role="alert" className="text-sm text-red-400">{err}</p>}<button className="btn w-full">{up?'Create account':'Sign in'}</button>
