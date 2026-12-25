@@ -1,9 +1,54 @@
-import {useState} from 'react';import Chat from '../components/Chat.jsx';import {useAuth} from '../lib/auth.jsx';import {DEMO_REPOS,DEMO_LC} from '../lib/demo.js';
-const MODES={project:['Project deep-dive & viva','Grill the student on architecture, trade-offs and code from their GitHub repos and resume projects.'],dsa:['DSA & problem solving','Ask live-coding and time/space complexity questions calibrated to their LeetCode level.'],core:['Core CS subjects','Ask OS, DBMS, CN and OOP questions, increasing in difficulty.'],hr:['HR & behavioral','Ask behavioral questions using STAR format, referencing their experience.']};
-export default function Interview(){const {profile}=useAuth();const [m,setM]=useState('project'),[go,setGo]=useState(false);
- const ctx=`STUDENT CONTEXT\nName: ${profile?.full_name}, ${profile?.branch} Sem ${profile?.semester}\nResume: ${JSON.stringify(profile?.parsed_resume_json||'not uploaded')}\nGitHub (${profile?.github_username}) repos: ${JSON.stringify(DEMO_REPOS)}\nLeetCode (${profile?.leetcode_username}): ${JSON.stringify(DEMO_LC)}`;
- const system=`You are a strict but fair technical interviewer. Mode: ${MODES[m][0]}. ${MODES[m][1]} Ask ONE question at a time and reference the student's real projects and stack.\nIf the student has not answered a question yet (for example the very first message), ONLY ask the first question: give NO scores and NO json block.\nAfter the student answers a question, write brief feedback, then judge the answer honestly and end with a fenced json block. technical, clarity and depth are your real integer scores from 1 to 10 for THIS answer (use 0 only if the answer is empty or off-topic) and ideal is a model answer written in full sentences:\n\`\`\`json\n{"technical":<score>,"clarity":<score>,"depth":<score>,"ideal":"<your sample answer here>"}\n\`\`\`\nReplace every <...> with real values. Then ask the next question.\n\n${ctx}`;
- return <div className="space-y-4"><h1 className="text-2xl font-semibold">Mock interview</h1>
- <div className="flex flex-wrap gap-2">{Object.entries(MODES).map(([k,[l]])=><button key={k} onClick={()=>{setM(k);setGo(false)}} className={`rounded-md px-3 py-1.5 text-sm border ${m===k?'border-primary bg-primary/15 text-indigo-300':'border-line hover:bg-line'}`}>{l}</button>)}</div>
- <Chat key={m} system={system} seed={go?{text:'Start the interview.'}:null} onSeedUsed={()=>setGo(false)} greeting={`Hello ${(profile?.full_name||'').split(' ')[0]||'there'}, how can I assist you today? Pick a mode above and press Start interview when you're ready.`} placeholder="Type your answer…"/>
- <button className="btn" onClick={()=>setGo(true)}>Start interview</button></div>}
+import { useRef, useState } from 'react';
+import Chat from '../components/Chat.jsx';
+import { useAuth } from '../lib/auth.jsx';
+import { makeInterview } from '../lib/engine.js';
+
+const MODES = {
+  project: 'Project deep-dive & viva',
+  dsa: 'DSA & problem solving',
+  core: 'Core CS subjects',
+  hr: 'HR & behavioral',
+};
+
+export default function Interview() {
+  const { profile } = useAuth();
+  const [mode, setMode] = useState('project');
+  const [seed, setSeed] = useState(null);
+  const sessionRef = useRef(null);
+
+  const start = () => {
+    sessionRef.current = makeInterview(mode, profile);
+    setSeed({ text: 'Start the interview.' });
+  };
+
+  const respond = text => {
+    if (!sessionRef.current) sessionRef.current = makeInterview(mode, profile);
+    if (/^start the interview/i.test(text.trim())) return sessionRef.current.start();
+    return sessionRef.current.answer(text);
+  };
+
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-semibold">Mock interview</h1>
+      <p className="text-sm text-slate-400">Built-in question banks with instant offline scoring — technical accuracy, clarity and depth, plus an ideal answer for every question. Project mode personalises questions from your profile skills and projects.</p>
+      <div className="flex flex-wrap gap-2">
+        {Object.entries(MODES).map(([k, label]) => (
+          <button key={k} onClick={() => { setMode(k); sessionRef.current = null; }}
+            className={`rounded-md px-3 py-1.5 text-sm border ${mode === k ? 'border-primary bg-primary/15 text-indigo-300' : 'border-line hover:bg-line'}`}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <Chat
+        key={mode}
+        respond={respond}
+        seed={seed}
+        onSeedUsed={() => setSeed(null)}
+        onClear={() => { sessionRef.current = null; }}
+        greeting={`Hello ${(profile?.full_name || '').split(' ')[0] || 'there'}! Pick a mode above and press Start interview when you're ready. I'll ask one question at a time and score each answer.`}
+        placeholder="Type your answer…"
+      />
+      <button className="btn" onClick={start}>Start interview</button>
+    </div>
+  );
+}
