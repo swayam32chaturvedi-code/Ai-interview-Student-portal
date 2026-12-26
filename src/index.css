@@ -1,3 +1,5 @@
+@import 'katex/dist/katex.min.css';
+@import 'highlight.js/styles/github.css';
 @tailwind base;@tailwind components;@tailwind utilities;
 body{@apply text-slate-200 font-sans antialiased;background:linear-gradient(135deg,#DCE9FF 0%,#E8E1FF 45%,#FFE3F1 100%) fixed;min-height:100vh}
 body::before,body::after{content:'';position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 28s ease-in-out infinite alternate}
